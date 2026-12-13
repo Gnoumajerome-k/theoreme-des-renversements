@@ -60,4 +60,6 @@ Kadouno, G. J. (2026). Le théorème des renversements : combien de fois un proc
 
 ## Licence
 
-© 2026 G. J. Kadouno. Licence Creative Commons Attribution 4.0 International (CC BY 4.0), comme sur Zenodo : réutilisation libre à condition de citer l'auteur.
+Le script est sous licence MIT (voir le fichier LICENSE) : usage libre, y compris commercial, à condition de conserver la mention de l'auteur et de la licence. L'article est sous licence CC BY 4.0 (Zenodo).
+
+The script is released under the MIT License (see LICENSE). The paper is released under CC BY 4.0 (Zenodo).
