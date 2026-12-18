@@ -1,65 +1,91 @@
 # Le théorème des renversements — vérifications
 
-Script de vérification de l'article « Le théorème des renversements : combien de fois un procès peut se retourner » (G. J. Kadouno, 2026).
+Scripts de vérification de l'article « Le théorème des renversements : combien de fois un procès peut se retourner » (G. J. Kadouno).
 
-Article et script publiés sur Zenodo : [doi.org/10.5281/zenodo.25160367](https://doi.org/10.5281/zenodo.25160367)
+Article publié sur Zenodo : [doi.org/10.5281/zenodo.25160367](https://doi.org/10.5281/zenodo.25160367)
 
 ## Le résultat
 
-Une règle juridique est vue comme un arbre : elle a des conditions et des exceptions, et chaque exception est elle-même une règle qui peut avoir ses propres exceptions. Un fait non prouvé compte comme absent (charge de la preuve). Les faits sont prouvés un par un, et le verdict peut changer à chaque preuve.
+Une règle juridique est vue comme un arbre : elle a des conditions et des exceptions, et chaque exception est elle-même une règle qui peut avoir ses propres exceptions. Un fait non prouvé compte comme absent (charge de la preuve). Au cours du procès, les faits changent d'état un par un, et le verdict provisoire peut changer à chaque étape.
 
-Soit d le nombre de règles écartées quand tous les faits sont prouvés. Le verdict peut se retourner au plus 2d + 1 fois si la règle principale l'emporte à la fin, et au plus 2d fois sinon. Ce maximum est toujours atteint.
+On note n le nombre de faits, r le nombre de règles, d le nombre de règles écartées quand tous les faits sont prouvés, et g = 1 si la règle principale l'emporte, 0 sinon.
 
-## Utilisation
+- Si une preuve apportée reste acquise, le verdict peut se retourner au plus 2d + g fois, dont d fois au détriment du demandeur.
+- Si chaque fait peut changer d'état au plus k fois (prouvé, perdu, prouvé de nouveau…), le maximum vaut (k − 1)n + 2d + g pour k impair et (k − 2)n + 2r pour k pair.
+- Ces maxima sont toujours atteints, y compris en suivant l'ordre naturel du procès.
+
+## Les scripts
+
+Python 3, bibliothèque standard uniquement : rien à installer.
+
+### `Verifications_theoreme_renversements.py` — preuve acquise (k = 1)
 
 ```
 python3 Verifications_theoreme_renversements.py [nombre_max_de_faits]
 ```
 
-Python 3, bibliothèque standard uniquement : rien à installer. Par défaut, 9 faits (quelques secondes). Avec 11 faits (52 641 formes d'arbre), quelques minutes.
+Par défaut, 9 faits (quelques secondes). Avec 11 faits (52 641 formes d'arbre), quelques minutes. Le script vérifie :
 
-## Ce que vérifie le script
+1. pour chaque forme d'arbre, le maximum de renversements et de chutes du verdict sur tous les ordres de preuve ;
+2. que l'ordre naturel du procès atteint ce maximum ;
+3. que chaque règle se réécrit avec exactement d négations ;
+4. l'exemple des articles 1231-1, 1351 et 1351-1 du Code civil : d = 3, 7 renversements.
 
-1. Pour chaque forme d'arbre jusqu'au nombre de faits choisi, il parcourt tous les ordres de preuve possibles et compare le nombre maximal de renversements avec 2d + 1 ou 2d, et le nombre maximal de chutes du verdict avec d.
-2. L'ordre de preuve utilisé dans la démonstration atteint bien ce maximum (formes jusqu'à 10 faits).
-3. Chaque règle peut se réécrire avec exactement d négations : 2000 règles tirées au hasard, comparées sur toutes les combinaisons de faits.
-4. L'exemple des articles 1231-1, 1351 et 1351-1 du Code civil, avec clause limitative et faute lourde : d = 3, 7 renversements, et la réécriture à 3 négations est équivalente sur les 2048 combinaisons de faits.
-
-Résultat attendu avec 9 faits :
+### `Verifications_preuves_perdues.py` — preuve qui peut se perdre (k quelconque)
 
 ```
- 1 faits :      1 formes, cumul 1/1 conformes
- 2 faits :      2 formes, cumul 3/3 conformes
- 3 faits :      5 formes, cumul 8/8 conformes
- 4 faits :     13 formes, cumul 21/21 conformes
- 5 faits :     37 formes, cumul 58/58 conformes
- 6 faits :    108 formes, cumul 166/166 conformes
- 7 faits :    332 formes, cumul 498/498 conformes
- 8 faits :   1042 formes, cumul 1540/1540 conformes
- 9 faits :   3360 formes, cumul 4900/4900 conformes
-ordre naturel : 4900/4900 formes atteignent la borne
-réécriture à d négations : 2000/2000 règles équivalentes
-exemple 1351 : renversements max = 7 ; d = 3 ; réécriture à 3 négations équivalente
+python3 Verifications_preuves_perdues.py
+```
+
+Environ dix secondes. Le script vérifie :
+
+1. pour k de 1 à 8 et pour chaque forme d'arbre jusqu'à la taille indiquée, que le maximum obtenu en explorant tous les procès possibles est égal à la formule ;
+2. que le calcul règle par règle de la démonstration, programmé sans la formule finale, donne le même résultat ;
+3. l'exemple de la garantie des vices cachés (3, 6, 9 et 12 renversements pour k = 1 à 4) ;
+4. l'exemple de la force majeure et de la clause limitative (7, 14, 29 et 36 renversements pour k = 1 à 4).
+
+Résultat attendu :
+
+```
+Formule du théorème contre exploration complète :
+  k = 1 : formes jusqu'à 7 faits : 498 ; formule conforme : 498 ; calcul règle par règle conforme : 498
+  k = 2 : formes jusqu'à 8 faits : 1540 ; formule conforme : 1540 ; calcul règle par règle conforme : 1540
+  k = 3 : formes jusqu'à 6 faits : 166 ; formule conforme : 166 ; calcul règle par règle conforme : 166
+  k = 4 : formes jusqu'à 5 faits : 58 ; formule conforme : 58 ; calcul règle par règle conforme : 58
+  k = 5 : formes jusqu'à 4 faits : 21 ; formule conforme : 21 ; calcul règle par règle conforme : 21
+  k = 6 : formes jusqu'à 4 faits : 21 ; formule conforme : 21 ; calcul règle par règle conforme : 21
+  k = 7 : formes jusqu'à 3 faits : 8 ; formule conforme : 8 ; calcul règle par règle conforme : 8
+  k = 8 : formes jusqu'à 3 faits : 8 ; formule conforme : 8 ; calcul règle par règle conforme : 8
+Garantie des vices cachés (n = 3, r = 3, d = 1, g = 1) :
+  k = 1 : 3 renversements au plus (formule : 3)
+  k = 2 : 6 renversements au plus (formule : 6)
+  k = 3 : 9 renversements au plus (formule : 9)
+  k = 4 : 12 renversements au plus (formule : 12)
+Force majeure et clause limitative (n = 11, r = 7, d = 3, g = 1) :
+  k = 1 : formule 7, calcul règle par règle 7, exploration complète 7
+  k = 2 : formule 14, calcul règle par règle 14, exploration complète 14
+  k = 3 : formule 29, calcul règle par règle 29
+  k = 4 : formule 36, calcul règle par règle 36
+Toutes les vérifications sont conformes.
 ```
 
 ## The Reversal Theorem — verification (English)
 
-Verification script for the paper "The Reversal Theorem: how many times a trial can turn around" (G. J. Kadouno, 2026), published on Zenodo: https://doi.org/10.5281/zenodo.25160367
+Verification scripts for the paper "The Reversal Theorem: how many times a trial can turn around" (G. J. Kadouno), published on Zenodo: https://doi.org/10.5281/zenodo.25160367
 
-A legal rule is a tree of conditions and exceptions, where each exception is itself a rule. An unproven fact counts as absent (burden of proof), and facts are proven one at a time. Let d be the number of rules defeated when every fact is proven. The verdict can turn around at most 2d + 1 times if the main rule prevails in the end, and at most 2d times otherwise; this maximum is always reached.
+A legal rule is a tree of conditions and exceptions, where each exception is itself a rule. An unproven fact counts as absent (burden of proof). Let n be the number of facts, r the number of rules, d the number of rules defeated when every fact is proven, and g = 1 if the main rule prevails. If a proof stays acquired, the verdict can turn around at most 2d + g times. If each fact may change status at most k times, the maximum is (k − 1)n + 2d + g for odd k and (k − 2)n + 2r for even k. These maxima are always reached, including in the natural order of the trial.
 
-Run `python3 Verifications_theoreme_renversements.py [max_number_of_facts]` (Python 3, standard library only; 9 facts by default). The script checks the bound on every tree shape by exhaustive search over all proof orders, checks that the proof's natural order reaches it, checks the rewriting with exactly d negations on 2000 random rules, and checks the example of articles 1231-1, 1351 and 1351-1 of the French Civil Code (d = 3, 7 reversals).
+- `Verifications_theoreme_renversements.py [max_number_of_facts]` checks the case where proof stays acquired (k = 1).
+- `Verifications_preuves_perdues.py` checks the general formula for k from 1 to 8 by exhaustive exploration of all trials, the rule-by-rule computation of the proof, and the two examples of the paper.
 
-## Auteur
-
-G. J. Kadouno — ORCID 0009-0009-2051-0351 — gnjeromekadouno@gmail.com
+Both scripts use Python 3 and the standard library only.
 
 ## Citer / Cite
 
-Kadouno, G. J. (2026). Le théorème des renversements : combien de fois un procès peut se retourner. Zenodo. https://doi.org/10.5281/zenodo.25160367
+Kadouno, G. J. Le théorème des renversements : combien de fois un procès peut se retourner. Zenodo. https://doi.org/10.5281/zenodo.25160367
 
 ## Licence
 
-Le script est sous licence MIT (voir le fichier LICENSE) : usage libre, y compris commercial, à condition de conserver la mention de l'auteur et de la licence. L'article est sous licence CC BY 4.0 (Zenodo).
+Les scripts sont sous licence MIT (voir le fichier LICENSE) : usage libre, y compris commercial, à condition de conserver la mention de l'auteur et de la licence. L'article est sous licence CC BY 4.0 (Zenodo).
 
-The script is released under the MIT License (see LICENSE). The paper is released under CC BY 4.0 (Zenodo).
+The scripts are released under the MIT License (see LICENSE). The paper is released under CC BY 4.0 (Zenodo).
