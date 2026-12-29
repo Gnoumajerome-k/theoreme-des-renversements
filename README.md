@@ -76,7 +76,7 @@ Toutes les vérifications sont conformes.
 python3 Renversements_budgets_individuels.py
 ```
 
-Environ dix secondes. L'énoncé et la démonstration complète figurent en tête du fichier. Le script vérifie :
+Environ dix secondes. L'énoncé et la démonstration complète figurent en tête du fichier. Script publié sur Zenodo : [doi.org/10.5281/zenodo.25756002](https://doi.org/10.5281/zenodo.25756002). Le script vérifie :
 
 1. pour toutes les formes de règles jusqu'à 6 faits et tous les budgets jusqu'à une limite fixée, que la formule est égale au maximum obtenu en explorant tous les procès possibles (19 934 cas) ;
 2. la même égalité sur 300 règles à 7 faits, avec des budgets tirés au hasard ;
@@ -91,13 +91,15 @@ A legal rule is a tree of conditions and exceptions, where each exception is its
 
 - `Verifications_theoreme_renversements.py [max_number_of_facts]` checks the case where proof stays acquired (k = 1).
 - `Verifications_preuves_perdues.py` checks the general formula for k from 1 to 8 by exhaustive exploration of all trials, the rule-by-rule computation of the proof, and the two examples of the paper.
-- `Renversements_budgets_individuels.py` states and proves the formula with a separate budget for each fact, and checks it by exhaustive exploration.
+- `Renversements_budgets_individuels.py` states and proves the formula with a separate budget for each fact, and checks it by exhaustive exploration. Published on Zenodo: https://doi.org/10.5281/zenodo.25756002
 
 All scripts use Python 3 and the standard library only.
 
 ## Citer / Cite
 
 Kadouno, G. J. Le théorème des renversements : combien de fois un procès peut se retourner. Zenodo. https://doi.org/10.5281/zenodo.25160367
+
+Kadouno, G. J. Le théorème des renversements : un budget propre à chaque fait. Logiciel, version 1.0. Zenodo. https://doi.org/10.5281/zenodo.25756002
 
 ## Licence
 
