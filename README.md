@@ -12,6 +12,7 @@ On note n le nombre de faits, r le nombre de règles, d le nombre de règles éc
 
 - Si une preuve apportée reste acquise, le verdict peut se retourner au plus 2d + g fois, dont d fois au détriment du demandeur.
 - Si chaque fait peut changer d'état au plus k fois (prouvé, perdu, prouvé de nouveau…), le maximum vaut (k − 1)n + 2d + g pour k impair et (k − 2)n + 2r pour k pair.
+- Si chaque fait i a son propre budget kᵢ, le maximum vaut 2 Σ ⌊(kᵢ − 1)/2⌋ + 2D + G. En partant du bas de l'arbre, une règle est dite fragile si l'une de ses conditions a un budget pair, ou si l'une de ses exceptions n'est pas fragile ; D est le nombre de règles fragiles, et G = 1 si la règle principale n'est pas fragile, 0 sinon.
 - Ces maxima sont toujours atteints, y compris en suivant l'ordre naturel du procès.
 
 ## Les scripts
@@ -69,16 +70,30 @@ Force majeure et clause limitative (n = 11, r = 7, d = 3, g = 1) :
 Toutes les vérifications sont conformes.
 ```
 
+### `Renversements_budgets_individuels.py` — un budget propre à chaque fait
+
+```
+python3 Renversements_budgets_individuels.py
+```
+
+Environ dix secondes. L'énoncé et la démonstration complète figurent en tête du fichier. Le script vérifie :
+
+1. pour toutes les formes de règles jusqu'à 6 faits et tous les budgets jusqu'à une limite fixée, que la formule est égale au maximum obtenu en explorant tous les procès possibles (19 934 cas) ;
+2. la même égalité sur 300 règles à 7 faits, avec des budgets tirés au hasard ;
+3. que l'on retrouve les deux formules précédentes quand tous les budgets sont égaux ;
+4. l'exemple de la force majeure et de la clause limitative, avec des budgets différents (12 renversements au plus).
+
 ## The Reversal Theorem — verification (English)
 
 Verification scripts for the paper "The Reversal Theorem: how many times a trial can turn around" (G. J. Kadouno), published on Zenodo: https://doi.org/10.5281/zenodo.25160367
 
-A legal rule is a tree of conditions and exceptions, where each exception is itself a rule. An unproven fact counts as absent (burden of proof). Let n be the number of facts, r the number of rules, d the number of rules defeated when every fact is proven, and g = 1 if the main rule prevails. If a proof stays acquired, the verdict can turn around at most 2d + g times. If each fact may change status at most k times, the maximum is (k − 1)n + 2d + g for odd k and (k − 2)n + 2r for even k. These maxima are always reached, including in the natural order of the trial.
+A legal rule is a tree of conditions and exceptions, where each exception is itself a rule. An unproven fact counts as absent (burden of proof). Let n be the number of facts, r the number of rules, d the number of rules defeated when every fact is proven, and g = 1 if the main rule prevails. If a proof stays acquired, the verdict can turn around at most 2d + g times. If each fact may change status at most k times, the maximum is (k − 1)n + 2d + g for odd k and (k − 2)n + 2r for even k. If each fact i has its own budget kᵢ, the maximum is 2 Σ ⌊(kᵢ − 1)/2⌋ + 2D + G: bottom-up, a rule is fragile if one of its conditions has an even budget or one of its exceptions is not fragile; D is the number of fragile rules, and G = 1 if the main rule is not fragile, 0 otherwise. These maxima are always reached, including in the natural order of the trial.
 
 - `Verifications_theoreme_renversements.py [max_number_of_facts]` checks the case where proof stays acquired (k = 1).
 - `Verifications_preuves_perdues.py` checks the general formula for k from 1 to 8 by exhaustive exploration of all trials, the rule-by-rule computation of the proof, and the two examples of the paper.
+- `Renversements_budgets_individuels.py` states and proves the formula with a separate budget for each fact, and checks it by exhaustive exploration.
 
-Both scripts use Python 3 and the standard library only.
+All scripts use Python 3 and the standard library only.
 
 ## Citer / Cite
 
