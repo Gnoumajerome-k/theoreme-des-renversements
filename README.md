@@ -83,6 +83,22 @@ Environ dix secondes. L'énoncé et la démonstration complète figurent en têt
 3. que l'on retrouve les deux formules précédentes quand tous les budgets sont égaux ;
 4. l'exemple de la force majeure et de la clause limitative, avec des budgets différents (12 renversements au plus).
 
+### `Renversements_faits_partages.py` — quand un même fait sert dans plusieurs règles
+
+```
+python3 Renversements_faits_partages.py
+```
+
+Quelques secondes. Les démonstrations figurent dans `Renversements_faits_partages.pdf`. Le script vérifie, contre l'exploration complète des procès :
+
+1. la formule en une ligne, sans fait partagé : chaque condition x a le rang kₓ, chaque exception E le rang M(E) + 1, et M = 1 + e + 2 Σ ⌊(rang − 1)/2⌋, où e = 1 si l'un des rangs est pair ;
+2. qu'avec des faits partagés, cette formule reste un plafond ;
+3. une méthode exacte, rapide quand peu de faits sont partagés ;
+4. qu'il n'existe pas de méthode rapide générale, sauf si P = NP : toute formule SAT se traduit en une règle à trois niveaux qui peut se renverser exactement quand la formule est satisfiable ;
+5. que c'est encore vrai quand chaque fait sert au plus deux fois ;
+6. qu'avec deux niveaux et des preuves acquises, le maximum vaut 0, 1 ou 2 ;
+7. l'exemple d'une même faute qui écarte la force majeure et la clause limitative : 3, 8, 11 et 16 renversements au plus pour k = 1 à 4, contre un plafond de 5, 10, 15 et 20.
+
 ## The Reversal Theorem — verification (English)
 
 Verification scripts for the paper "The Reversal Theorem: how many times a trial can turn around" (G. J. Kadouno), published on Zenodo: https://doi.org/10.5281/zenodo.25160367
@@ -92,6 +108,7 @@ A legal rule is a tree of conditions and exceptions, where each exception is its
 - `Verifications_theoreme_renversements.py [max_number_of_facts]` checks the case where proof stays acquired (k = 1).
 - `Verifications_preuves_perdues.py` checks the general formula for k from 1 to 8 by exhaustive exploration of all trials, the rule-by-rule computation of the proof, and the two examples of the paper.
 - `Renversements_budgets_individuels.py` states and proves the formula with a separate budget for each fact, and checks it by exhaustive exploration. Published on Zenodo: https://doi.org/10.5281/zenodo.25756002
+- `Renversements_faits_partages.py` covers facts shared by several rules: the no-sharing formula becomes an upper bound, an exact method works when few facts are shared, and no fast general method exists unless P = NP, even when each fact appears at most twice in a three-level rule. Proofs are in `Renversements_faits_partages.pdf`.
 
 All scripts use Python 3 and the standard library only.
 
